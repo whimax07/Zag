@@ -3,11 +3,23 @@ package com.github.whimax07;
 import java.util.Iterator;
 import java.util.Spliterator;
 import java.util.function.Consumer;
+import java.util.stream.Stream;
+import java.util.stream.StreamSupport;
 
 public class Zip {
 
     public static <T, U> Iterable<Zipped<T, U>> zip(Iterable<T> iterableT, Iterable<U> iterableU) {
         return new Zag<>(iterableT, iterableU);
+    }
+
+    public static <T, U> Stream<Zipped<T, U>> stream(Iterable<T> iterableT, Iterable<U> iterableU) {
+        final Spliterator<Zipped<T, U>> spliterator = new Zag<>(iterableT, iterableU).spliterator();
+        return StreamSupport.stream(spliterator, false);
+    }
+
+    public static <T, U> Stream<Zipped<T, U>> parallelStream(Iterable<T> iterableT, Iterable<U> iterableU) {
+        final Spliterator<Zipped<T, U>> spliterator = new Zag<>(iterableT, iterableU).spliterator();
+        return StreamSupport.stream(spliterator, true);
     }
 
 
